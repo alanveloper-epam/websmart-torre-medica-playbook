@@ -197,12 +197,6 @@
       gap: 16px;
     }
 
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 16px;
-    }
-
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -273,6 +267,40 @@
     .check-item input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
     .check-item.done { opacity: 0.6; text-decoration: line-through; }
 
+    /* Mode Switcher */
+    .mode-switch {
+      display: inline-flex;
+      background: #090e1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn.active-human {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
+    }
+
+    .mode-btn.active-exec {
+      background: linear-gradient(135deg, #0284c7, #4f46e5);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+    }
+
     /* SIMULATOR */
     .sim-wrapper {
       margin-top: 38px;
@@ -294,7 +322,14 @@
       gap: 12px;
     }
 
-    .sim-header h2 { font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+    .sim-header h2 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+
+    .sim-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
 
     .sim-layout {
       display: grid;
@@ -356,10 +391,17 @@
       box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.08);
     }
 
+    .say-box.human-mode {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+    }
+
     .say-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 10px;
       font-size: 0.8rem;
       font-weight: 800;
@@ -367,6 +409,8 @@
       letter-spacing: 0.06em;
       color: var(--primary);
     }
+
+    .say-box.human-mode .say-label { color: #34d399; }
 
     .say-text {
       font-size: 1.12rem;
@@ -382,6 +426,11 @@
       padding: 1px 5px;
       border-radius: 5px;
       font-weight: 700;
+    }
+
+    .say-box.human-mode .say-text .hl {
+      background: rgba(16, 185, 129, 0.22);
+      color: #a7f3d0;
     }
 
     .coach-tip {
@@ -496,7 +545,7 @@
       align-items: center;
       gap: 16px;
     }
-    .start-screen p { color: var(--muted); max-width: 520px; }
+    .start-screen p { color: var(--muted); max-width: 540px; }
 
     footer {
       text-align: center;
@@ -520,6 +569,7 @@
       <a class="nav-btn" href="#contexto">1. Contexto</a>
       <a class="nav-btn" href="#oferta">2. Qué Ofrecer</a>
       <a class="nav-btn" href="#reglas">3. Reglas</a>
+      <a class="nav-btn" href="#alternativa">💬 WhatsApp / IG</a>
       <a class="nav-btn cta" href="#simulador" onclick="startSimulation()">📞 Iniciar Simulador</a>
     </nav>
   </div>
@@ -531,7 +581,7 @@
     <div class="hero-tag">🎯 Estrategia de Prospección B2B • Alan (WebSmart)</div>
     <h1>Cómo cerrar una cita de diagnóstico con Torre Médica Universidad Ags</h1>
     <p>
-      Esta guía está diseñada para que la uses <strong>antes y durante tu llamada</strong>. Primero revisa el perfil real de la torre y qué módulos les resuelven dolores concretos; después abre el <strong>Simulador Interactivo</strong> para ir presionando botones según lo que te conteste la asistente o el administrador en tiempo real.
+      Esta guía está diseñada para que la uses <strong>antes y durante tu llamada</strong>. Ahora incluye <strong>2 modos intercambiables en 1 clic</strong> dentro del simulador: el <strong>Modo Natural / Humano</strong> (frases cortas, relajadas y cero robóticas) y el <strong>Modo Ejecutivo</strong> (más estructurado y detallado).
     </p>
     <div class="hero-actions">
       <a href="#simulador" class="btn btn-primary" onclick="startSimulation()">🚀 Empezar Simulación de Llamada</a>
@@ -618,7 +668,7 @@
         <h3>✅ Reglas de Oro (Gatekeeper)</h3>
         <ul>
           <li><strong>Trátala como aliada, nunca como filtro enemigo:</strong> Habla calmado, sonriendo (se nota en la voz) y con tono de "colega referido", jamás como call center.</li>
-          <li><strong>Usa el gancho del conocido:</strong> Mencionar que alguien cercano comentó que están evaluando un sistema te quita la etiqueta de llamada en frío.</li>
+          <li><strong>No leas como robot:</strong> Usa las líneas del simulador como guía, no como examen de memoria. Habla con tus propias palabras y muletillas normales.</li>
           <li><strong>Nunca cuelgues con las manos vacías:</strong> Si no te comunican, saca siempre: <strong>1) Nombre del decisor</strong>, <strong>2) Correo o WhatsApp</strong>, y <strong>3) Mejor horario</strong> para volver a marcar.</li>
           <li><strong>Prohibido dar precios por teléfono:</strong> Si preguntan "¿cuánto cuesta?", lleva la conversación a la reunión de 20 minutos para definir alcance real.</li>
         </ul>
@@ -630,7 +680,33 @@
           <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Tengo 2 horarios libres propuestos para la reunión (ej. Jueves 11:00 AM o Viernes 10:00 AM).</label>
           <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Estoy en un lugar silencioso y con buena señal.</label>
           <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Tengo listo el panel de "Notas en Vivo" del simulador abajo para apuntar nombres.</label>
-          <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Mentalidad clara: <strong>no voy a vender hoy, voy a agendar 20 minutos de diagnóstico</strong>.</label>
+          <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Mentalidad clara: <strong>no voy a vender hoy, voy a agendar 15–20 minutos de plática</strong>.</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALTERNATIVA HUMANA SIN LLAMAR -->
+  <section id="alternativa">
+    <h2 class="section-title">💬 Alternativa sin presión: Romper el hielo por WhatsApp o Instagram</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>📲 Mensaje corto para WhatsApp (449 352 7634 / 449 155 2974)</h3>
+        <div class="template-box" id="waColdTpl">Hola, buenas tardes 👋 Soy Alan, de WebSmart (desarrollo de software aquí en Aguascalientes).
+
+Un conocido me comentó que en la torre andan evaluando implementar un sistema interno y quise escribirles directo por si les puedo echar la mano.
+
+¿Me podrías indicar con quién de administración podría verlo o a qué correo le mando mi contacto? ¡Muchas gracias!</div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-secondary btn-sm" onclick="copyText(document.getElementById('waColdTpl').textContent)">📋 Copiar mensaje de WhatsApp</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📸 DM corto para Instagram (@tmu.ags)</h3>
+        <div class="template-box" id="igColdTpl">Hola! Mucho gusto, soy Alan de WebSmart aquí en Ags. Un conocido nos comentó que andan viendo opciones de software para la administración de la torre. ¿Con quién podríamos agendar 15 minutitos para conocer qué necesitan y ver si podemos ayudarles? ¡Saludos!</div>
+        <div style="margin-top:10px;">
+          <button class="btn btn-secondary btn-sm" onclick="copyText(document.getElementById('igColdTpl').textContent)">📋 Copiar DM de Instagram</button>
         </div>
       </div>
     </div>
@@ -639,9 +715,13 @@
   <!-- 4. SIMULADOR INTERACTIVO -->
   <section id="simulador" class="sim-wrapper">
     <div class="sim-header">
-      <h2>📞 Simulador y Copiloto de Llamada en Vivo — Alan (WebSmart)</h2>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button class="btn btn-secondary btn-sm" id="btnBack" onclick="goBack()" style="display:none;">← Paso anterior</button>
+      <h2>📞 Simulador de Llamada en Vivo — Alan (WebSmart)</h2>
+      <div class="sim-controls">
+        <div class="mode-switch" role="group" aria-label="Estilo de guion">
+          <button class="mode-btn active-human" id="btnModeHuman" onclick="setMode('human')">😎 Natural / Humano</button>
+          <button class="mode-btn" id="btnModeExec" onclick="setMode('exec')">👔 Ejecutivo</button>
+        </div>
+        <button class="btn btn-secondary btn-sm" id="btnBack" onclick="goBack()" style="display:none;">← Atrás</button>
         <button class="btn btn-secondary btn-sm" onclick="resetSimulation()">🔄 Reiniciar</button>
       </div>
     </div>
@@ -650,10 +730,10 @@
       <!-- STAGE -->
       <div class="sim-stage" id="simStage">
         <div class="start-screen">
-          <div class="hero-tag">🎙️ Modo Interactivo</div>
+          <div class="hero-tag">🎙️ Modo Interactivo • Natural + Ejecutivo</div>
           <h3>¿Listo para practicar o hacer la llamada real?</h3>
           <p>
-            Al iniciar verás tu <strong>línea exacta de apertura</strong> como Alan de WebSmart. Después, simplemente presiona el botón que más se parezca a lo que te conteste la asistente o el administrador y el copiloto te dirá exactamente qué responder.
+            Arranca por defecto en <strong>Modo Natural / Humano</strong> (frases cortas, relajadas y cero robóticas). Puedes cambiar en cualquier momento al <strong>Modo Ejecutivo</strong> con el botón de arriba sin perder el paso donde vas.
           </p>
           <button class="btn btn-primary" onclick="startSimulation()">▶️ Empezar Simulación Ahora</button>
         </div>
@@ -662,7 +742,7 @@
       <!-- LIVE NOTES -->
       <aside class="sim-notes">
         <h3>📝 Notas en Vivo de la Llamada</h3>
-        <p style="font-size:0.8rem; color:var(--muted);">Apunta lo que vayas sacando. Estos datos llenan automáticamente tus plantillas de seguimiento.</p>
+        <p style="font-size:0.8rem; color:var(--muted);">Apunta lo que vayas sacando. Estos datos llenan automáticamente tus guiones y plantillas.</p>
         <div class="field">
           <label>Nombre de la Asistente</label>
           <input type="text" id="noteAsistente" placeholder="Ej. Laura" oninput="updateLivePlaceholders()" />
@@ -696,13 +776,17 @@
 <div class="toast" id="toast">¡Copiado al portapapeles!</div>
 
 <script>
+  let scriptMode = "human"; // "human" | "exec"
+
   const nodes = {
     start: {
       badge: "Paso 1 • Apertura con Asistente",
       badgeClass: "",
       heardWho: "Asistente (Contesta el teléfono)",
       heard: "“Torre Médica Universidad, buenas tardes, ¿en qué le puedo ayudar?”",
+      sayHuman: "“Qué tal, buenas tardes. Habla <span class='hl'>Alan</span>. Oye, fíjate que un conocido me comentó que ahí en la torre andan viendo meter un sistema de software, y yo justo me dedico a desarrollar sistemas aquí en Aguascalientes. ¿Con quién podría ver ese tema o a qué correo le puedo escribir?”",
       say: "“Hola, buenas tardes, mucho gusto. Habla <span class='hl'>Alan, de WebSmart</span>. Fíjate que me comentó un conocido cercano a la torre que andan evaluando implementar un sistema de software interno para la administración y operación. ¿Con quién directamente veo ese tema para coordinar una llamada breve?”",
+      tipHuman: "<strong>Tip natural:</strong> Dilo tranquilo, como si le estuvieras preguntando una dirección a alguien. Cero voz de locutor.",
       tip: "<strong>Por qué funciona:</strong> Tono tranquilo y directo. No suenas a vendedor pidiendo permiso, sino a un proveedor referido preguntando con quién coordinar un tema que ya existe internamente.",
       options: [
         { label: "“¿De qué empresa llama o de qué se trata exactamente?”", sub: "El filtro clásico de la secretaria", next: "filtro_clasico" },
@@ -718,7 +802,9 @@
       badgeClass: "",
       heardWho: "Asistente",
       heard: "“¿De qué empresa llama? ¿Qué tipo de sistema ofrecen?”",
+      sayHuman: "“De <span class='hl'>WebSmart</span>, hacemos software a la medida aquí en Ags. La verdad solo quiero platicar 10 minutitos con quien lleva la administración para entender qué ocupan —ya sea control de cuotas, directorio de los doctores o citas— y ver si les puedo echar la mano. ¿Con quién lo vería?”",
       say: "“Claro que sí, somos <span class='hl'>WebSmart</span>, desarrollamos software a la medida aquí en Aguascalientes. Justo por eso no quiero mandar una cotización genérica: necesito confirmar en 10 minutos con quien lleva la administración si lo que buscan es más para el control de cuotas y directorio de la torre, o para la agenda y recepción de los consultorios. ¿Con quién directamente lo vería?”",
+      tipHuman: "<strong>Tip natural:</strong> 'Echar la mano' y 'platicar 10 minutitos' baja la defensa al instante porque no suena a presión de venta.",
       tip: "<strong>Clave:</strong> Al mencionar 'control de cuotas y directorio de la torre' demuestras que conoces cómo opera una torre médica. Eso genera respeto inmediato.",
       options: [
         { label: "“Ah, eso lo ve [Nombre]. Déjeme ver si está y se lo paso”", sub: "Te comunica con el decisor", next: "con_decisor", cls: "good" },
@@ -733,7 +819,9 @@
       badgeClass: "",
       heardWho: "Asistente",
       heard: "“Si gusta mándeme la información al correo / WhatsApp de administración y yo se la paso.”",
+      sayHuman: "“Va, súper bien, ahorita mismo te lo mando. Oye, nomás para dirigirlo bien, <span class='hl'>¿a nombre de quién lo pongo?</span> [Anota].\n\nSúper, gracias. ¿Y tú sabes más o menos si buscan algo para administración de la torre o para los doctores? [Escucha].\n\nPerfecto, se lo mando hoy y si no te molesta echo una llamadita el <span class='hl'>jueves</span> nomás para confirmar que sí le llegó a {DECISOR}. ¿Cómo te llamas tú?”",
       say: "“Con muchísimo gusto se la mando ahorita mismo. Para dirigirla bien y que no se pierda, <span class='hl'>¿a nombre de quién la pongo?</span> [Anota el nombre].\n\nPerfecto, y una última duda rápida para no mandarles paja que no ocupan: ¿tú sabes si lo que andan viendo es más para administración de la torre o para los doctores? [Escucha].\n\nExcelente, se lo envío hoy mismo. Si te parece, te marco el <span class='hl'>[jueves/viernes] por la mañana</span> solo para confirmar que sí le haya llegado a {DECISOR}. ¿Con quién tuve el gusto?”",
+      tipHuman: "<strong>Tip natural:</strong> Pedirle su nombre al final ('¿Cómo te llamas tú?') hace la llamada humana y te sirve para saludarla por nombre cuando vuelvas a marcar.",
       tip: "<strong>Nunca aceptes un correo a secas:</strong> Siempre saca el nombre del decisor, una pista de la necesidad y deja sembrada la llamada de seguimiento con día exacto.",
       options: [
         { label: "Me dio el nombre del decisor y el correo/WhatsApp", sub: "Ver plantilla lista para enviar hoy", next: "plantilla_correo", cls: "good" },
@@ -746,7 +834,9 @@
       badgeClass: "",
       heardWho: "Asistente",
       heard: "“Ahorita no se encuentra el administrador / el licenciado.”",
+      sayHuman: "“Ah, sin problema, qué bueno que me dices. ¿Me pasas <span class='hl'>su nombre</span> para preguntar directo por él cuando vuelva a marcar? [Anota].\n\n¿Y a qué hora suele estar más tranquilo, <span class='hl'>en la mañana o en la tarde</span>? [Anota].\n\nVa, entonces marco mañana a esa hora. ¿Cómo te llamas? Mil gracias, {ASISTENTE}, que tengas buena tarde.”",
       say: "“Sin problema, qué bueno que me avisas. ¿Me podrías regalar <span class='hl'>su nombre</span> para preguntar directamente por él/ella cuando vuelva a marcar? [Anota].\n\n¿Y normalmente en qué horario suele estar más tranquilo(a), <span class='hl'>por la mañana o después de comer</span>? [Anota].\n\nPerfecto, entonces le marco mañana a esa hora. ¿Con quién tuve el gusto? Muchas gracias, {ASISTENTE}, excelente tarde.”",
+      tipHuman: "<strong>Tip natural:</strong> Llamada de 20 segundos, amable y sin insistir. Mañana que marques ya vas con nombre y horario.",
       tip: "<strong>Truco pro:</strong> Cuando marques mañana y digas 'Hola [Nombre de la asistente], soy Alan de WebSmart, hablé ayer contigo...', ya no eres un desconocido y te pasan mucho más fácil.",
       options: [
         { label: "Me dio nombre y horario para volver a marcar", sub: "Ver guion para la llamada de mañana", next: "seguimiento_manana", cls: "good" },
@@ -759,7 +849,9 @@
       badgeClass: "",
       heardWho: "Asistente",
       heard: "“Déjeme su nombre y teléfono y yo le paso el recado para que él le marque.”",
+      sayHuman: "“Sí claro, es <span class='hl'>[Tu Teléfono]</span>, Alan de WebSmart. Igual sé que en administración siempre andan a las carreras; si quieres te mando un mensajito corto por WhatsApp o correo para que él lo vea cuando pueda, ¿a cuál se lo mando?”",
       say: "“Claro, mi número es <span class='hl'>[Tu Teléfono]</span>, Alan de WebSmart. Igual sé que en administración andan a mil cosas y a veces se traspapelan los recados; para no quitarle tiempo, ¿te parece si le mando un resumen de 3 líneas por correo o WhatsApp y te marco el jueves a las 11 solo para confirmar? ¿Cuál sería el correo?”",
+      tipHuman: "<strong>Tip natural:</strong> Empatizas con que 'andan a las carreras' y así te sueltan el WhatsApp/correo casi sin pensarlo.",
       tip: "<strong>Regla comercial:</strong> Si dejas que 'ellos te marquen', pierdes el 95% de las veces. Siempre mantén tú la siguiente acción con fecha.",
       options: [
         { label: "Me dio correo o WhatsApp para mandar el resumen", sub: "Ir a plantilla de mensaje WebSmart", next: "plantilla_correo", cls: "good" },
@@ -772,7 +864,9 @@
       badgeClass: "",
       heardWho: "Asistente",
       heard: "“No puedo dar nombres ni pasar llamadas de administración / socios.”",
+      sayHuman: "“Sí, te entiendo perfecto, qué bueno que cuidan eso. Mira, yo estoy aquí en Aguascalientes; si no hay tema, me doy una vuelta <span class='hl'>5 minutitos esta semana</span> a dejar mi tarjetita y un resumen de una hoja en recepción para administración. ¿Qué día está más tranquilo por allá?”",
       say: "“Te entiendo perfectamente, qué bueno que cuidan eso. Mira, yo estoy aquí mismo en Aguascalientes. Si te parece, te dejo el correo de WebSmart o incluso puedo pasar <span class='hl'>5 minutos esta semana</span> a dejarles una carpeta breve en recepción para administración. ¿Qué día suele estar más tranquilo por allá?”",
+      tipHuman: "<strong>Tip natural:</strong> En Aguascalientes, caer 5 minutos bien presentado en recepción funciona muchísimo mejor que pelear por teléfono.",
       tip: "<strong>Ventaja local:</strong> Estás en Aguascalientes. Una visita presencial bien vestido de 5 minutos en una torre nueva rompe cualquier filtro telefónico.",
       options: [
         { label: "Me dijo qué día pasar o me dio un correo institucional", sub: "Ver plantilla de correo / preparación", next: "plantilla_correo", cls: "good" },
@@ -785,7 +879,9 @@
       badgeClass: "",
       heardWho: "Asistente",
       heard: "“Ah, pues ahorita no me han comentado nada, creo que ya manejan un sistema.”",
+      sayHuman: "“Ah, súper bien, capaz apenas lo están platicando entre socios. Oye, nomás para no quitarte más tiempo, ¿tienen algún correo de administración donde pueda dejar mi contacto de <span class='hl'>WebSmart</span> por si luego se les ofrece algo?”",
       say: "“Ah, excelente, puede que lo estén platicando apenas a nivel socios o evaluando mejorar algún módulo específico. Mira, para no quitarte más tiempo, ¿me podrías pasar el correo de administración para dejarles mi contacto de <span class='hl'>WebSmart</span> y un par de ejemplos de lo que hacemos, por si en algún momento requieren algo a la medida?”",
+      tipHuman: "<strong>Tip natural:</strong> Cero presión. Cuando no insistes, la gente se relaja y te pasa el correo.",
       tip: "<strong>No discutas con la asistente:</strong> Muchas veces ella no está enterada de proyectos que apenas están evaluando los socios. Valida con elegancia y consigue el canal.",
       options: [
         { label: "Me pasó el correo o WhatsApp de administración", sub: "Ir a plantilla de mensaje corto", next: "plantilla_correo", cls: "good" },
@@ -798,7 +894,9 @@
       badgeClass: "decisor",
       heardWho: "Administrador / Socio",
       heard: "“Bueno, sí, ¿con quién hablo?”",
+      sayHuman: "“Qué tal {DECISOR}, mucho gusto, soy <span class='hl'>Alan, de WebSmart</span> aquí en Aguascalientes. Fíjate que un conocido me comentó que andan viendo meter un sistema de software para la torre, y preferí marcarte directo en vez de mandar un correo frío.\n\nNosotros hacemos sistemas a la medida —desde cuotas, directorio de doctores o citas—. <span class='hl'>¿Qué es exactamente lo que andan queriendo resolver?</span>”",
       say: "“Hola {DECISOR}, mucho gusto, habla <span class='hl'>Alan, fundador de WebSmart</span> aquí en Aguascalientes. Te marco breve porque me comentó un conocido cercano a la torre que andan evaluando meter un sistema de software, y quise hablar directo contigo en vez de mandar una propuesta a ciegas.\n\nEn WebSmart hacemos sistemas a la medida —desde control administrativo de cuotas, mantenimiento y directorio web de consultorios, hasta agendas con WhatsApp y recepción. <span class='hl'>¿Qué es específicamente lo que les urge resolver ahorita?</span>”",
+      tipHuman: "<strong>Regla #1 aquí:</strong> Haz la pregunta y CÁLLATE. Deja que te platique tranquilo como en una plática normal.",
       tip: "<strong>CÁLLATE Y ESCUCHA:</strong> Esa pregunta final es oro puro. Deja que te cuente su dolor real; lo que diga será la base exacta de tu cierre.",
       options: [
         { label: "“Batallamos con cuotas de mantenimiento, rentas, cobranza o incidencias”", sub: "Dolor Administrativo (Frente A)", next: "dolor_admin", cls: "good" },
@@ -814,7 +912,9 @@
       badgeClass: "decisor",
       heardWho: "Decisor",
       heard: "“Sí, ahorita llevamos cuotas/rentas o mantenimiento en Excel/WhatsApp y ya se nos está complicando.”",
+      sayHuman: "“Sí, te entiendo totalmente, llega un punto en que Excel y WhatsApp a mano se vuelven un relajo. Eso lo podemos dejar súper limpio: un panel sencillo para cuotas, recordatorios automáticos por WhatsApp y reportes, arrancando con una <span class='hl'>primera versión en unas 4 o 5 semanas</span>.\n\nOye, ¿qué te parece si me doy una vuelta <span class='hl'>20 minutitos ahí a la torre</span> para ver cómo lo llevan hoy y armarte algo aterrizado? ¿Te queda mejor el <span class='hl'>jueves a las 11 o el viernes a las 10</span>?”",
       say: "“Te entiendo totalmente, cuando una torre nueva empieza a llenarse de consultorios, Excel y WhatsApp manual se vuelven un cuello de botella rapidísimo. En WebSmart podemos armarles un panel súper limpio y fácil de usar: control de cuotas por consultorio, recordatorios automáticos por WhatsApp, estados de cuenta y reporte de incidencias, arrancando con un <span class='hl'>primer módulo funcional en 4 a 6 semanas</span>.\n\n¿Te parece si nos vemos <span class='hl'>20 minutos ahí en la torre</span> para ver cómo lo llevan hoy y armarte una propuesta clara con tiempos y costos? ¿Te queda mejor el <span class='hl'>jueves a las 11:00 o el viernes a las 10:00</span>?”",
+      tipHuman: "<strong>Tip natural:</strong> 'Me doy una vuelta 20 minutitos' suena cercano y cero invasivo.",
       tip: "<strong>Doble alternativa:</strong> Dar 2 horarios concretos multiplica la probabilidad de que diga que sí en vez de 'luego nos ponemos de acuerdo'.",
       options: [
         { label: "¡Aceptó la reunión! (Eligió fecha y hora)", sub: "Cerrar cita y generar mensaje de confirmación", next: "cierre_exito", cls: "good" },
@@ -828,7 +928,9 @@
       badgeClass: "decisor",
       heardWho: "Decisor",
       heard: "“Queremos darles más visibilidad a los consultorios, un directorio médico o sistema de citas.”",
+      sayHuman: "“Eso está buenísimo, porque aparte les ayuda un chorro a que los doctores vean valor en la torre y a rentar consultorios más rápido. Les podemos armar una <span class='hl'>página bien hecha con directorio por especialidad y botón directo a citas o WhatsApp</span>.\n\n¿Te parece si paso <span class='hl'>20 minutitos ahí a la torre</span> para platicar bien qué traen en mente y pasarte opciones? ¿Te queda el <span class='hl'>jueves a las 11 o el viernes a las 10</span>?”",
       say: "“Me hace muchísimo sentido, además eso le da un valor enorme a la cuota de mantenimiento y ayuda a atraer tanto pacientes como nuevos especialistas a rentar. Podemos hacerles un <span class='hl'>portal web moderno con directorio por especialidad, perfil de cada doctor y agendamiento directo con recordatorios por WhatsApp</span>.\n\nPara cotizarte algo exacto y no de más ni de menos, ¿nos vemos <span class='hl'>20 minutos ahí en la torre</span> esta semana? ¿Te funciona mejor el <span class='hl'>jueves a las 11:00 o el viernes a las 10:00</span>?”",
+      tipHuman: "<strong>Tip natural:</strong> Hablas como socio de negocio ayudándole a rentar más rápido, no como técnico.",
       tip: "<strong>Enfoque ROI:</strong> Conectaste el software con dinero real para ellos (retener y atraer doctores que rentan consultorios).",
       options: [
         { label: "¡Aceptó la reunión!", sub: "Ir al cierre y confirmación por WhatsApp", next: "cierre_exito", cls: "good" },
@@ -841,7 +943,9 @@
       badgeClass: "decisor",
       heardWho: "Decisor",
       heard: "“Buscamos algo con expediente clínico para los doctores de la torre.”",
+      sayHuman: "“Qué bueno que me lo dices de una vez. Mira, te soy súper honesto: como el expediente clínico en México lleva reglas estrictas de la <span class='hl'>NOM-024</span>, lo más práctico es hacerlo por fases —arrancar primero con citas, recepción y control de pacientes para que ya lo usen rápido, y dejar el expediente clínico bien hecho en una segunda etapa.\n\n¿Nos echamos <span class='hl'>20 minutitos ahí en la torre</span> para aterrizarlo bien? ¿Te queda el <span class='hl'>jueves a las 11 o viernes a las 10</span>?”",
       say: "“Qué bueno que me lo dices directo. Como en México el expediente clínico electrónico tiene lineamientos estrictos de la <span class='hl'>NOM-024 y protección de datos sensibles</span>, lo más inteligente es hacerlo bien desde el inicio: podemos estructurarlo por fases, arrancando primero con lo que les da resultado inmediato (agenda, recepción y control de pacientes) y dejando el módulo clínico con cumplimiento normativo en una segunda etapa.\n\n¿Te parece si nos reunimos <span class='hl'>20 minutos ahí en la torre</span> para aterrizar qué necesitan los doctores y armarte el plan por fases? ¿Te queda el <span class='hl'>jueves a las 11:00 o viernes a las 10:00</span>?”",
+      tipHuman: "<strong>Tip natural:</strong> Ser honesto con la NOM-024 te hace ver mil veces más confiable que alguien que dice 'sí a todo'.",
       tip: "<strong>Nivel experto:</strong> Mencionar la NOM-024 te posiciona instantáneamente como un profesional serio y te protege de meterte en problemas legales.",
       options: [
         { label: "¡Le gustó el enfoque y aceptó la reunión!", sub: "Cerrar cita", next: "cierre_exito", cls: "good" },
@@ -854,7 +958,9 @@
       badgeClass: "decisor",
       heardWho: "Decisor",
       heard: "“¿Y como en cuánto sale más o menos?”",
+      sayHuman: "“Mira, para no decirte una mentira al aire: depende mucho de si arrancamos con algo sencillo de un solo módulo o si ya metemos varias cosas y WhatsApp automático. Si nos vemos <span class='hl'>20 minutos sin costo</span>, veo exactamente qué necesitan y en un par de días te paso <span class='hl'>2 o 3 opciones con precio cerrado</span> para que elijan la que mejor les acomode.\n\n¿Te late el <span class='hl'>jueves a las 11 o el viernes a las 10</span>?”",
       say: "“Depende mucho de si arrancamos con un módulo puntual —como cobranza o directorio— o si lleva integraciones como WhatsApp automático y facturación. Justo para no darte un número al aire que sea ni muy alto ni irreal, en <span class='hl'>WebSmart</span> hacemos una sesión de diagnóstico de 20 minutos sin costo, vemos su operación real y en 48 horas te entrego 2 opciones (una versión inicial rápida y una completa) con precio cerrado.\n\n¿Te queda mejor vernos el <span class='hl'>jueves a las 11:00 o el viernes a las 10:00</span>?”",
+      tipHuman: "<strong>Tip natural:</strong> 'Para no decirte una mentira al aire' suena 100% honesto y humano. Nadie se molesta con eso.",
       tip: "<strong>Regla de oro:</strong> Nunca des un precio antes de que el cliente vea el valor. Ofrecer '2 opciones con precio cerrado' quita el miedo a que sea carísimo.",
       options: [
         { label: "“Está bien, nos vemos ese día”", sub: "¡Cita cerrada!", next: "cierre_exito", cls: "good" },
@@ -867,7 +973,9 @@
       badgeClass: "decisor",
       heardWho: "Decisor",
       heard: "“Ahorita ando corriendo, mándame información por WhatsApp / correo.”",
+      sayHuman: "“Sí claro, no te quito más tiempo. ¿Cuál es tu WhatsApp o correo para mandarte ahorita un resumen súper cortito de <span class='hl'>WebSmart</span>? [Anota].\n\nSúper, ahorita te lo mando y si te parece te escribo el <span class='hl'>[día]</span> a ver si agendamos 15 minutitos. ¡Cuídate, {DECISOR}, buena tarde!”",
       say: "“Totalmente comprensible, no te quito un minuto más. ¿Cuál es tu WhatsApp o correo directo para mandarte hoy mismo un resumen de 1 página de <span class='hl'>WebSmart</span>? [Anota].\n\nPerfecto, te lo envío ahorita y si te parece te mando un mensajito el <span class='hl'>[día]</span> para ver si agendamos 15 minutos la próxima semana. ¡Excelente tarde, {DECISOR}!”",
+      tipHuman: "<strong>Tip natural:</strong> Cortar rápido cuando anda ocupado te gana respeto inmediato.",
       tip: "<strong>Respetar su tiempo vende más que insistir:</strong> Ya tienes su contacto directo. Eso ya es una gran victoria.",
       options: [
         { label: "Ver plantilla de WhatsApp/Correo para enviarle hoy", sub: "Lista para copiar y pegar", next: "plantilla_correo", cls: "good" }
@@ -879,9 +987,12 @@
       badgeClass: "cierre",
       heardWho: "Decisor",
       heard: "“Perfecto, nos vemos ese día.”",
+      sayHuman: "“¡Súper! Entonces quedamos el <span class='hl'>{HORARIO}</span>, {DECISOR}. ¿Me pasas tu WhatsApp para mandarte un mensajito ahorita y que tengas mi número de <span class='hl'>WebSmart</span> guardado? [Anota].\n\nMil gracias por tu tiempo, ahí nos vemos el {HORARIO}. ¡Buena tarde!”",
       say: "“Excelente, {DECISOR}, entonces queda confirmado el <span class='hl'>{HORARIO}</span>. ¿Me regalas tu WhatsApp o correo para mandarte la confirmación ahorita mismo y que tengas mi contacto de <span class='hl'>WebSmart</span> guardado? [Anota].\n\nMuchísimas gracias por tu tiempo, nos vemos el {HORARIO}. ¡Que tengas excelente tarde!”",
+      tipHuman: "<strong>Acción inmediata:</strong> Mándale el WhatsApp de abajo en menos de 5 minutos para que ya quedes registrado en su cel.",
       tip: "<strong>Acción inmediata al colgar:</strong> Manda el mensaje de confirmación de abajo en los siguientes 5 minutos para asegurar que no se le olvide la cita.",
       templateTitle: "📲 Plantilla de WhatsApp de Confirmación (copia y pega):",
+      templateHuman: "Hola {DECISOR}, soy Alan de WebSmart 👋 Qué gusto saludarte hace ratito.\n\nTe dejo mi número guardado y confirmo que nos vemos el {HORARIO} en Torre Médica Universidad para platicar 20 minutitos sobre lo que necesitan.\n\n¡Ahí nos vemos, saludos!",
       template: "Hola {DECISOR}, mucho gusto, soy Alan de WebSmart. Qué gusto saludarte por teléfono hace un momento.\n\nTe dejo mi contacto y confirmo nuestra reunión breve de diagnóstico para el {HORARIO} en Torre Médica Universidad Ags.\n\nLa idea es escuchar cómo llevan actualmente su operación y prepararte una propuesta a la medida (con opción de arranque rápido por fases).\n\n¡Nos vemos pronto! Saludos.",
       options: [
         { label: "🔄 Reiniciar simulación para practicar otro escenario", sub: "Volver al Paso 1", next: "start" }
@@ -893,9 +1004,12 @@
       badgeClass: "cierre",
       heardWho: "Siguiente paso después de colgar",
       heard: "Envía esto en los siguientes 10 minutos mientras todavía se acuerdan de tu llamada.",
+      sayHuman: "Mándale el mensaje corto de abajo ahorita mismo y pon alarma en tu cel para dar seguimiento en 48 horas.",
       say: "Usa la plantilla de abajo y pon un recordatorio en tu calendario para llamar o escribir en 48 horas.",
+      tipHuman: "<strong>Tip natural:</strong> Por WhatsApp funciona mejor un mensaje corto que un texto largo de correo.",
       tip: "<strong>Regla de oro de seguimiento:</strong> El 80% de los tratos B2B se cierran entre el 2.º y el 4.º contacto. No lo mandes y te olvides.",
-      templateTitle: "✉️ Plantilla lista para Correo / WhatsApp:",
+      templateTitle: "✉️ Plantilla lista para enviar:",
+      templateHuman: "Hola {DECISOR}, mucho gusto 👋 Soy Alan, de WebSmart aquí en Aguascalientes.\n\nHace ratito marqué a la torre porque nos comentaron que andan viendo opciones de software para su operación. Nosotros hacemos sistemas a la medida (cuotas/cobranza con WhatsApp, directorio web de doctores, tickets de mantenimiento o accesos).\n\nSi te late, me puedo dar una vuelta 15–20 minutitos el {HORARIO} para escuchar qué necesitan y pasarte opciones claras sin compromiso.\n\n¡Quedo al pendiente, saludos!",
       template: "Asunto: Propuesta de diagnóstico sin costo — Software a la medida para Torre Médica Universidad Ags | WebSmart\n\nHola {DECISOR}, gusto en saludarte.\n\nSoy Alan, de WebSmart (desarrollo de software a la medida aquí en Aguascalientes). Hace un momento me comuniqué a la torre porque nos comentaron que están evaluando herramientas digitales para su operación.\n\nPara no enviar una cotización genérica, me gustaría ofrecerte una reunión de diagnóstico de 15–20 minutos (presencial en la torre o por videollamada) y ver si podemos ayudarles con:\n• Control de cuotas de mantenimiento, rentas y cobranza automática por WhatsApp.\n• Directorio médico web + agendamiento para dar mayor visibilidad a los consultorios.\n• Gestión de incidencias de mantenimiento y control de accesos/estacionamiento.\n\n¿Te funcionaría vernos 20 minutos el {HORARIO}?\n\nQuedo atento,\nAlan — WebSmart",
       options: [
         { label: "Ver guion de llamada de seguimiento (48h después)", sub: "Qué decir cuando vuelvas a marcar", next: "seguimiento_manana" },
@@ -908,7 +1022,9 @@
       badgeClass: "decisor",
       heardWho: "Asistente (Contesta)",
       heard: "“Torre Médica Universidad, buenos días.”",
+      sayHuman: "“Hola {ASISTENTE}, buenos días, habla <span class='hl'>Alan de WebSmart</span>, platiqué ayer contigo. Me habías comentado que {DECISOR} suele estar libre más o menos a esta hora, ¿estará disponible un minutito?”",
       say: "“Hola {ASISTENTE}, buenos días, habla <span class='hl'>Alan de WebSmart</span>, platiqué ayer contigo. Me comentaste que {DECISOR} suele estar disponible a esta hora y también le envié la información que acordamos. ¿Me podrías comunicar un minutito con él/ella?”",
+      tipHuman: "<strong>Tip natural:</strong> Ya suenas como conocido de la casa, no como llamada fría.",
       tip: "<strong>Por qué funciona:</strong> Al saludar a la asistente por su nombre y recordar lo que ella misma te indicó, rompes la barrera fría por completo.",
       options: [
         { label: "¡Sí! Te comunican con el Administrador / Socio", sub: "Ir al guion con el Decisor", next: "con_decisor", cls: "good" },
@@ -921,7 +1037,9 @@
       badgeClass: "cierre",
       heardWho: "Si el teléfono se cerró por completo",
       heard: "No te rindas al primer 'no' de recepción. Tienes 3 rutas muy efectivas en Aguascalientes:",
+      sayHuman: "1) Pregúntale a tu conocido quién exactamente mencionó el tema para que te haga un puente directo por WhatsApp.\n2) Manda el DM corto a su Instagram (@tmu.ags) desde WebSmart.\n3) Date una vuelta de 5 minutos a María del Carmen Martín del Campo 33A con una hoja impresa limpia de WebSmart y pregunta en recepción a qué hora está administración.",
       say: "1) Pregúntale a tu conocido quién exactamente mencionó la necesidad (nombre o piso) para pedir una presentación directa por WhatsApp.\n2) Manda un DM profesional desde la cuenta de WebSmart a su Instagram (@tmu.ags) dirigido a Administración.\n3) Visita presencial de 5 minutos en María del Carmen Martín del Campo 33A: pide dejar una propuesta ejecutiva impresa de 1 hoja para Administración (y pregunta a qué hora suele estar el administrador).",
+      tipHuman: "<strong>Dato real:</strong> En Ags, dar la cara 5 minutos o llegar por WhatsApp con un puente de tu conocido cierra mucho más fácil que el teléfono.",
       tip: "<strong>Dato clave:</strong> En negocios locales de Aguascalientes, una presentación cálida por WhatsApp o una visita presencial de 5 minutos tiene hasta 5x más tasa de respuesta que una llamada en frío.",
       options: [
         { label: "🔄 Volver a empezar la simulación", sub: "Practicar de nuevo", next: "start" }
@@ -931,6 +1049,15 @@
 
   let currentNodeId = null;
   let historyStack = [];
+
+  function setMode(mode) {
+    scriptMode = mode;
+    document.getElementById("btnModeHuman").className = "mode-btn" + (mode === "human" ? " active-human" : "");
+    document.getElementById("btnModeExec").className = "mode-btn" + (mode === "exec" ? " active-exec" : "");
+    if (currentNodeId) {
+      renderNode(currentNodeId, false);
+    }
+  }
 
   function fillPlaceholders(text) {
     const asistente = document.getElementById("noteAsistente").value.trim() || "[Nombre de la asistente]";
@@ -968,15 +1095,20 @@
     const stage = document.getElementById("simStage");
     document.getElementById("btnBack").style.display = historyStack.length > 0 ? "inline-flex" : "none";
 
-    const sayHtml = fillPlaceholders(node.say);
+    const isHuman = scriptMode === "human";
+    const rawSay = (isHuman && node.sayHuman) ? node.sayHuman : node.say;
+    const rawTip = (isHuman && node.tipHuman) ? node.tipHuman : node.tip;
+    const rawTpl = (isHuman && node.templateHuman) ? node.templateHuman : node.template;
+
+    const sayHtml = fillPlaceholders(rawSay);
     const plainSay = sayHtml.replace(/<[^>]+>/g, "");
 
     let templateHtml = "";
-    if (node.template) {
-      const tplFilled = fillPlaceholders(node.template);
+    if (rawTpl) {
+      const tplFilled = fillPlaceholders(rawTpl);
       templateHtml = `
         <div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px;">
             <strong style="font-size:0.9rem;color:#34d399;">${node.templateTitle}</strong>
             <button class="btn btn-secondary btn-sm" onclick="copyText(\`${tplFilled.replace(/`/g, "\\`")}\`)">📋 Copiar plantilla</button>
           </div>
@@ -998,7 +1130,7 @@
     stage.innerHTML = `
       <div class="sim-topbar">
         <span class="step-badge ${node.badgeClass}">${node.badge}</span>
-        <span style="font-size:0.8rem;color:var(--muted);">Paso ${historyStack.length + 1}</span>
+        <span style="font-size:0.8rem;color:var(--muted);">Paso ${historyStack.length + 1} • ${isHuman ? "😎 Modo Natural" : "👔 Modo Ejecutivo"}</span>
       </div>
 
       <div class="heard-box">
@@ -1006,15 +1138,15 @@
         <div>${node.heard}</div>
       </div>
 
-      <div class="say-box">
+      <div class="say-box ${isHuman ? "human-mode" : ""}">
         <div class="say-label">
-          <span>🎙️ Lo que dices tú (Alan — WebSmart)</span>
+          <span>${isHuman ? "😎 Lo que dices (Natural — Alan, WebSmart)" : "🎙️ Lo que dices (Ejecutivo — Alan, WebSmart)"}</span>
           <button class="btn btn-secondary btn-sm" onclick="copyText(\`${plainSay.replace(/`/g, "\\`")}\`)">📋 Copiar</button>
         </div>
         <div class="say-text">${sayHtml}</div>
       </div>
 
-      <div class="coach-tip">${node.tip}</div>
+      <div class="coach-tip">${rawTip}</div>
 
       ${templateHtml}
 
