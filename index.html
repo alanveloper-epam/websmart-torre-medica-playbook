@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebSmart — Playbook y Simulador de Llamada | Torre Médica Universidad Ags</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #10b981;
+      --accent-bg: rgba(16, 185, 129, 0.12);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --purple: #a78bfa;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #090e1a 0%, #0f172a 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), #6366f1);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 7px 13px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover { color: var(--text); background: var(--surface-2); }
+    .nav-btn.cta {
+      background: linear-gradient(135deg, var(--primary-dark), #4f46e5);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.25);
+    }
+    .nav-btn.cta:hover { filter: brightness(1.1); transform: translateY(-1px); }
+
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 80px;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, rgba(56, 189, 248, 0.14), transparent 50%),
+                  radial-gradient(circle at bottom left, rgba(99, 102, 241, 0.12), transparent 50%),
+                  var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      margin-bottom: 28px;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 780px;
+      font-size: 1rem;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #4f46e5);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.28);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+
+    .btn-sm { padding: 7px 12px; font-size: 0.82rem; border-radius: 8px; }
+
+    .section-title {
+      font-size: 1.35rem;
+      margin: 34px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: -0.01em;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li { color: var(--muted); font-size: 0.93rem; }
+    .card ul { padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
+    .card strong { color: var(--text); }
+
+    .kv-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .kv-item {
+      background: var(--surface-2);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .kv-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .kv-val { font-size: 0.95rem; font-weight: 700; color: var(--text); margin-top: 2px; }
+
+    .alert {
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.92rem;
+      margin-top: 14px;
+      border: 1px solid;
+    }
+    .alert-warn { background: var(--warn-bg); border-color: rgba(245, 158, 11, 0.35); color: #fde68a; }
+    .alert-ok { background: var(--accent-bg); border-color: rgba(16, 185, 129, 0.35); color: #a7f3d0; }
+    .alert-danger { background: var(--danger-bg); border-color: rgba(239, 68, 68, 0.35); color: #fecaca; }
+
+    /* Checklist */
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .check-item input { margin-top: 4px; accent-color: var(--accent); width: 16px; height: 16px; cursor: pointer; }
+    .check-item.done { opacity: 0.6; text-decoration: line-through; }
+
+    /* SIMULATOR */
+    .sim-wrapper {
+      margin-top: 38px;
+      background: linear-gradient(180deg, #111827 0%, #0f172a 100%);
+      border: 2px solid rgba(56, 189, 248, 0.4);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .sim-header {
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.16), rgba(99, 102, 241, 0.16));
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sim-header h2 { font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      min-height: 520px;
+    }
+
+    @media (max-width: 900px) {
+      .sim-layout { grid-template-columns: 1fr; }
+      .sim-notes { border-left: none !important; border-top: 1px solid var(--border); }
+    }
+
+    .sim-stage {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sim-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .step-badge.decisor { background: rgba(16, 185, 129, 0.15); color: #34d399; border-color: rgba(16, 185, 129, 0.35); }
+    .step-badge.cierre { background: rgba(167, 139, 250, 0.15); color: #c4b5fd; border-color: rgba(167, 139, 250, 0.35); }
+
+    .heard-box {
+      background: rgba(148, 163, 184, 0.08);
+      border-left: 4px solid var(--muted);
+      padding: 12px 16px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    .heard-box .who { font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--muted); margin-bottom: 3px; }
+
+    .say-box {
+      background: #0b1324;
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      position: relative;
+      box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.08);
+    }
+
+    .say-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+    }
+
+    .say-text {
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: #ffffff;
+      font-weight: 500;
+      white-space: pre-line;
+    }
+
+    .say-text .hl {
+      background: rgba(56, 189, 248, 0.2);
+      color: #bae6fd;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-weight: 700;
+    }
+
+    .coach-tip {
+      background: rgba(16, 185, 129, 0.09);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: #d1fae5;
+    }
+    .coach-tip strong { color: #34d399; }
+
+    .options-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      text-align: left;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 14px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .opt-btn:hover {
+      border-color: var(--primary);
+      background: rgba(56, 189, 248, 0.1);
+      transform: translateX(4px);
+    }
+
+    .opt-btn.good:hover { border-color: var(--accent); background: rgba(16, 185, 129, 0.12); }
+    .opt-btn.warn:hover { border-color: var(--warn); background: rgba(245, 158, 11, 0.12); }
+
+    .opt-sub { display: block; font-size: 0.8rem; color: var(--muted); margin-top: 3px; font-weight: 400; }
+    .opt-arrow { font-size: 1.15rem; color: var(--primary); flex-shrink: 0; }
+
+    /* Live Notes Sidebar */
+    .sim-notes {
+      background: rgba(15, 23, 42, 0.7);
+      border-left: 1px solid var(--border);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sim-notes h3 { font-size: 0.95rem; color: var(--text); display: flex; align-items: center; gap: 6px; }
+    .field label { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+    .field input, .field textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-family: inherit;
+    }
+    .field input:focus, .field textarea:focus { outline: none; border-color: var(--primary); }
+
+    .template-box {
+      background: #0b1324;
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      white-space: pre-line;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #052e16;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; }
+
+    .start-screen {
+      text-align: center;
+      padding: 40px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .start-screen p { color: var(--muted); max-width: 520px; }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-inner">
+    <div class="brand">
+      <span class="brand-badge">WebSmart</span>
+      <span>Playbook Comercial — Torre Médica Universidad Ags</span>
+    </div>
+    <nav class="nav-links">
+      <a class="nav-btn" href="#contexto">1. Contexto</a>
+      <a class="nav-btn" href="#oferta">2. Qué Ofrecer</a>
+      <a class="nav-btn" href="#reglas">3. Reglas</a>
+      <a class="nav-btn cta" href="#simulador" onclick="startSimulation()">📞 Iniciar Simulador</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-tag">🎯 Estrategia de Prospección B2B • Alan (WebSmart)</div>
+    <h1>Cómo cerrar una cita de diagnóstico con Torre Médica Universidad Ags</h1>
+    <p>
+      Esta guía está diseñada para que la uses <strong>antes y durante tu llamada</strong>. Primero revisa el perfil real de la torre y qué módulos les resuelven dolores concretos; después abre el <strong>Simulador Interactivo</strong> para ir presionando botones según lo que te conteste la asistente o el administrador en tiempo real.
+    </p>
+    <div class="hero-actions">
+      <a href="#simulador" class="btn btn-primary" onclick="startSimulation()">🚀 Empezar Simulación de Llamada</a>
+      <a href="#contexto" class="btn btn-secondary">📖 Leer Guía Completa Primero</a>
+    </div>
+  </section>
+
+  <!-- 1. CONTEXTO -->
+  <section id="contexto">
+    <h2 class="section-title">🏥 1. Radiografía del Prospecto</h2>
+    <div class="card">
+      <p>
+        Conocer cómo opera la torre te separa inmediatamente de un vendedor genérico. <strong>No es un hospital con camas</strong>: es una torre nueva de <strong>consultorios médicos independientes en renta</strong> administrada de forma centralizada.
+      </p>
+      <div class="kv-list">
+        <div class="kv-item">
+          <div class="kv-label">Nombre Oficial</div>
+          <div class="kv-val">Torre Médica Universidad Ags</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Ubicación</div>
+          <div class="kv-val">María del Carmen Martín del Campo 33A, Ags.</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Antigüedad</div>
+          <div class="kv-val">Inaugurada nov. 2025 (~1 año operando)</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Operación</div>
+          <div class="kv-val">4+ pisos • ~46 cajones • Cuota mant. ~$2,500</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Teléfonos Públicos</div>
+          <div class="kv-val">449 352 7634 / 449 155 2974</div>
+        </div>
+        <div class="kv-item">
+          <div class="kv-label">Instagram</div>
+          <div class="kv-val">@tmu.ags</div>
+        </div>
+      </div>
+
+      <div class="alert alert-ok">
+        <strong>🎯 Tu objetivo real en la llamada:</strong> NO vender software por teléfono ni cotizar a ciegas. Tu único objetivo es conseguir una <strong>reunión de diagnóstico de 15–20 minutos</strong> (presencial en la torre o por videollamada) con el/la <strong>Administrador(a) de la Torre</strong> o un <strong>Socio Operativo</strong>.
+      </div>
+      <div class="alert alert-warn">
+        <strong>⚠️ Ojo con este error:</strong> Existe otra "Torre Médica Universidad" en Oaxaca (<code>torremedicauniversidad.com</code>, Lada 951). No la confundas con la de Aguascalientes.
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. QUE OFRECER -->
+  <section id="oferta">
+    <h2 class="section-title">💼 2. ¿Qué les puede ofrecer WebSmart?</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>🏢 Frente A: Administración de la Torre <span style="font-size:0.75rem;color:var(--accent);">(Comprador principal)</span></h3>
+        <ul>
+          <li><strong>Portal de Cuotas, Rentas y Cobranza:</strong> Control de pagos mensuales por consultorio, recibos/estados de cuenta, alertas de morosidad y recordatorios automáticos por WhatsApp/correo.</li>
+          <li><strong>Directorio Médico Web + Agenda Centralizada:</strong> Su cuota de mantenimiento incluye publicidad de consultorios. Un sitio web rápido con buscador por especialidad, perfil de cada doctor y botón a WhatsApp/citas <strong>justifica la cuota y ayuda a rentar consultorios vacíos</strong>.</li>
+          <li><strong>Tickets de Mantenimiento e Incidencias:</strong> Para que los doctores reporten fallas de elevador, limpieza o A/C desde su celular y administración lleve el control.</li>
+          <li><strong>Control de Accesos y Estacionamiento:</strong> Registro ágil de pacientes/proveedores en lobby y control de los ~46 cajones (pases QR para médicos vs. visitantes).</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🩺 Frente B: Servicios para Consultorios <span style="font-size:0.75rem;color:var(--primary);">(Upsell / Fase 2)</span></h3>
+        <ul>
+          <li><strong>Agenda con Recordatorios Automáticos por WhatsApp:</strong> Reduce ausencias de pacientes (no-shows) hasta en un 30–40%.</li>
+          <li><strong>Recepción / Sala de Espera Digital:</strong> La recepcionista de planta baja registra al paciente y le llega aviso inmediato al consultorio en el piso correspondiente.</li>
+          <li><strong>Estrategia MVP (Producto Mínimo Viable):</strong> Proponer arrancar con el módulo que más les duela en <strong>4 a 6 semanas</strong>, y escalar después. Así bajan el miedo al riesgo y cierras más rápido.</li>
+        </ul>
+        <div class="alert alert-danger">
+          <strong>🛑 Alerta Expediente Clínico (ECE):</strong> Si te piden expediente clínico electrónico, recuerda que en México aplica la <strong>NOM-024-SSA3-2012</strong> y la <strong>LFPDPPP</strong> (datos sensibles). No lo prometas como algo rápido: sugiere resolver primero administración/citas y cotizar lo clínico como Fase 2.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. REGLAS Y CHECKLIST -->
+  <section id="reglas">
+    <h2 class="section-title">🧠 3. Reglas para pasar a la Asistente y Checklist Pre-Llamada</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>✅ Reglas de Oro (Gatekeeper)</h3>
+        <ul>
+          <li><strong>Trátala como aliada, nunca como filtro enemigo:</strong> Habla calmado, sonriendo (se nota en la voz) y con tono de "colega referido", jamás como call center.</li>
+          <li><strong>Usa el gancho del conocido:</strong> Mencionar que alguien cercano comentó que están evaluando un sistema te quita la etiqueta de llamada en frío.</li>
+          <li><strong>Nunca cuelgues con las manos vacías:</strong> Si no te comunican, saca siempre: <strong>1) Nombre del decisor</strong>, <strong>2) Correo o WhatsApp</strong>, y <strong>3) Mejor horario</strong> para volver a marcar.</li>
+          <li><strong>Prohibido dar precios por teléfono:</strong> Si preguntan "¿cuánto cuesta?", lleva la conversación a la reunión de 20 minutos para definir alcance real.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>📋 Checklist antes de marcar</h3>
+        <div class="checklist" id="checklist">
+          <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Tengo 2 horarios libres propuestos para la reunión (ej. Jueves 11:00 AM o Viernes 10:00 AM).</label>
+          <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Estoy en un lugar silencioso y con buena señal.</label>
+          <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Tengo listo el panel de "Notas en Vivo" del simulador abajo para apuntar nombres.</label>
+          <label class="check-item"><input type="checkbox" onchange="toggleCheck(this)" /> Mentalidad clara: <strong>no voy a vender hoy, voy a agendar 20 minutos de diagnóstico</strong>.</label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SIMULADOR INTERACTIVO -->
+  <section id="simulador" class="sim-wrapper">
+    <div class="sim-header">
+      <h2>📞 Simulador y Copiloto de Llamada en Vivo — Alan (WebSmart)</h2>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-secondary btn-sm" id="btnBack" onclick="goBack()" style="display:none;">← Paso anterior</button>
+        <button class="btn btn-secondary btn-sm" onclick="resetSimulation()">🔄 Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="sim-layout">
+      <!-- STAGE -->
+      <div class="sim-stage" id="simStage">
+        <div class="start-screen">
+          <div class="hero-tag">🎙️ Modo Interactivo</div>
+          <h3>¿Listo para practicar o hacer la llamada real?</h3>
+          <p>
+            Al iniciar verás tu <strong>línea exacta de apertura</strong> como Alan de WebSmart. Después, simplemente presiona el botón que más se parezca a lo que te conteste la asistente o el administrador y el copiloto te dirá exactamente qué responder.
+          </p>
+          <button class="btn btn-primary" onclick="startSimulation()">▶️ Empezar Simulación Ahora</button>
+        </div>
+      </div>
+
+      <!-- LIVE NOTES -->
+      <aside class="sim-notes">
+        <h3>📝 Notas en Vivo de la Llamada</h3>
+        <p style="font-size:0.8rem; color:var(--muted);">Apunta lo que vayas sacando. Estos datos llenan automáticamente tus plantillas de seguimiento.</p>
+        <div class="field">
+          <label>Nombre de la Asistente</label>
+          <input type="text" id="noteAsistente" placeholder="Ej. Laura" oninput="updateLivePlaceholders()" />
+        </div>
+        <div class="field">
+          <label>Nombre del Decisor (Admin / Socio)</label>
+          <input type="text" id="noteDecisor" placeholder="Ej. Lic. Roberto" oninput="updateLivePlaceholders()" />
+        </div>
+        <div class="field">
+          <label>Correo o WhatsApp directo</label>
+          <input type="text" id="noteContacto" placeholder="admin@..." />
+        </div>
+        <div class="field">
+          <label>Mejor horario / Día de cita</label>
+          <input type="text" id="noteHorario" placeholder="Ej. Jueves 11:00 AM" oninput="updateLivePlaceholders()" />
+        </div>
+        <div class="field">
+          <label>Dolor o necesidad detectada</label>
+          <textarea id="noteDolor" rows="3" placeholder="Ej. Cobranza de cuotas, directorio web, citas..."></textarea>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="copyNotesSummary()">📋 Copiar resumen de notas</button>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    Creado para <strong>Alan — WebSmart</strong> • Prospección estratégica: Torre Médica Universidad Ags
+  </footer>
+</main>
+
+<div class="toast" id="toast">¡Copiado al portapapeles!</div>
+
+<script>
+  const nodes = {
+    start: {
+      badge: "Paso 1 • Apertura con Asistente",
+      badgeClass: "",
+      heardWho: "Asistente (Contesta el teléfono)",
+      heard: "“Torre Médica Universidad, buenas tardes, ¿en qué le puedo ayudar?”",
+      say: "“Hola, buenas tardes, mucho gusto. Habla <span class='hl'>Alan, de WebSmart</span>. Fíjate que me comentó un conocido cercano a la torre que andan evaluando implementar un sistema de software interno para la administración y operación. ¿Con quién directamente veo ese tema para coordinar una llamada breve?”",
+      tip: "<strong>Por qué funciona:</strong> Tono tranquilo y directo. No suenas a vendedor pidiendo permiso, sino a un proveedor referido preguntando con quién coordinar un tema que ya existe internamente.",
+      options: [
+        { label: "“¿De qué empresa llama o de qué se trata exactamente?”", sub: "El filtro clásico de la secretaria", next: "filtro_clasico" },
+        { label: "“Mándeme la información por correo o WhatsApp y yo se la paso”", sub: "Intenta despacharte educadamente", next: "pide_correo", cls: "warn" },
+        { label: "“El administrador / socio no se encuentra ahorita”", sub: "El decisor no está disponible", next: "no_esta" },
+        { label: "“No estamos buscando nada / Ya tenemos un sistema”", sub: "Objeción o rechazo inicial", next: "ya_tienen", cls: "warn" },
+        { label: "“Un momento, déjeme comunicarlo con administración / el socio”", sub: "¡Pasaste el filtro!", next: "con_decisor", cls: "good" }
+      ]
+    },
+
+    filtro_clasico: {
+      badge: "Paso 2 • Superando el Filtro",
+      badgeClass: "",
+      heardWho: "Asistente",
+      heard: "“¿De qué empresa llama? ¿Qué tipo de sistema ofrecen?”",
+      say: "“Claro que sí, somos <span class='hl'>WebSmart</span>, desarrollamos software a la medida aquí en Aguascalientes. Justo por eso no quiero mandar una cotización genérica: necesito confirmar en 10 minutos con quien lleva la administración si lo que buscan es más para el control de cuotas y directorio de la torre, o para la agenda y recepción de los consultorios. ¿Con quién directamente lo vería?”",
+      tip: "<strong>Clave:</strong> Al mencionar 'control de cuotas y directorio de la torre' demuestras que conoces cómo opera una torre médica. Eso genera respeto inmediato.",
+      options: [
+        { label: "“Ah, eso lo ve [Nombre]. Déjeme ver si está y se lo paso”", sub: "Te comunica con el decisor", next: "con_decisor", cls: "good" },
+        { label: "“Ahorita está ocupado, mejor mándeme la info por correo/WhatsApp”", sub: "Te pide enviar información", next: "pide_correo" },
+        { label: "“No está ahorita, puede marcar más tarde”", sub: "No se encuentra disponible", next: "no_esta" },
+        { label: "“No tengo autorización para pasar llamadas ni dar nombres”", sub: "Filtro muy estricto", next: "filtro_estricto", cls: "warn" }
+      ]
+    },
+
+    pide_correo: {
+      badge: "Paso 2 • Convertir 'Mándame Correo' en Oportunidad",
+      badgeClass: "",
+      heardWho: "Asistente",
+      heard: "“Si gusta mándeme la información al correo / WhatsApp de administración y yo se la paso.”",
+      say: "“Con muchísimo gusto se la mando ahorita mismo. Para dirigirla bien y que no se pierda, <span class='hl'>¿a nombre de quién la pongo?</span> [Anota el nombre].\n\nPerfecto, y una última duda rápida para no mandarles paja que no ocupan: ¿tú sabes si lo que andan viendo es más para administración de la torre o para los doctores? [Escucha].\n\nExcelente, se lo envío hoy mismo. Si te parece, te marco el <span class='hl'>[jueves/viernes] por la mañana</span> solo para confirmar que sí le haya llegado a {DECISOR}. ¿Con quién tuve el gusto?”",
+      tip: "<strong>Nunca aceptes un correo a secas:</strong> Siempre saca el nombre del decisor, una pista de la necesidad y deja sembrada la llamada de seguimiento con día exacto.",
+      options: [
+        { label: "Me dio el nombre del decisor y el correo/WhatsApp", sub: "Ver plantilla lista para enviar hoy", next: "plantilla_correo", cls: "good" },
+        { label: "Solo me dio un correo genérico y no me quiso dar nombres", sub: "Ver estrategia de seguimiento + visita breve", next: "filtro_estricto" }
+      ]
+    },
+
+    no_esta: {
+      badge: "Paso 2 • Decisor Ausente (Amarrar Seguimiento)",
+      badgeClass: "",
+      heardWho: "Asistente",
+      heard: "“Ahorita no se encuentra el administrador / el licenciado.”",
+      say: "“Sin problema, qué bueno que me avisas. ¿Me podrías regalar <span class='hl'>su nombre</span> para preguntar directamente por él/ella cuando vuelva a marcar? [Anota].\n\n¿Y normalmente en qué horario suele estar más tranquilo(a), <span class='hl'>por la mañana o después de comer</span>? [Anota].\n\nPerfecto, entonces le marco mañana a esa hora. ¿Con quién tuve el gusto? Muchas gracias, {ASISTENTE}, excelente tarde.”",
+      tip: "<strong>Truco pro:</strong> Cuando marques mañana y digas 'Hola [Nombre de la asistente], soy Alan de WebSmart, hablé ayer contigo...', ya no eres un desconocido y te pasan mucho más fácil.",
+      options: [
+        { label: "Me dio nombre y horario para volver a marcar", sub: "Ver guion para la llamada de mañana", next: "seguimiento_manana", cls: "good" },
+        { label: "“Déjeme su número y si le interesa él le regresa la llamada”", sub: "Cómo retomar el control educadamente", next: "deja_recado", cls: "warn" }
+      ]
+    },
+
+    deja_recado: {
+      badge: "Paso 2B • Retomar el Control ante 'Deje su Número'",
+      badgeClass: "",
+      heardWho: "Asistente",
+      heard: "“Déjeme su nombre y teléfono y yo le paso el recado para que él le marque.”",
+      say: "“Claro, mi número es <span class='hl'>[Tu Teléfono]</span>, Alan de WebSmart. Igual sé que en administración andan a mil cosas y a veces se traspapelan los recados; para no quitarle tiempo, ¿te parece si le mando un resumen de 3 líneas por correo o WhatsApp y te marco el jueves a las 11 solo para confirmar? ¿Cuál sería el correo?”",
+      tip: "<strong>Regla comercial:</strong> Si dejas que 'ellos te marquen', pierdes el 95% de las veces. Siempre mantén tú la siguiente acción con fecha.",
+      options: [
+        { label: "Me dio correo o WhatsApp para mandar el resumen", sub: "Ir a plantilla de mensaje WebSmart", next: "plantilla_correo", cls: "good" },
+        { label: "Insistió en que solo dejará el recado", sub: "Ver Plan B (Visita / Instagram / Conocido)", next: "plan_b" }
+      ]
+    },
+
+    filtro_estricto: {
+      badge: "Paso 2B • Manejo de Filtro Estricto",
+      badgeClass: "",
+      heardWho: "Asistente",
+      heard: "“No puedo dar nombres ni pasar llamadas de administración / socios.”",
+      say: "“Te entiendo perfectamente, qué bueno que cuidan eso. Mira, yo estoy aquí mismo en Aguascalientes. Si te parece, te dejo el correo de WebSmart o incluso puedo pasar <span class='hl'>5 minutos esta semana</span> a dejarles una carpeta breve en recepción para administración. ¿Qué día suele estar más tranquilo por allá?”",
+      tip: "<strong>Ventaja local:</strong> Estás en Aguascalientes. Una visita presencial bien vestido de 5 minutos en una torre nueva rompe cualquier filtro telefónico.",
+      options: [
+        { label: "Me dijo qué día pasar o me dio un correo institucional", sub: "Ver plantilla de correo / preparación", next: "plantilla_correo", cls: "good" },
+        { label: "Siguió muy cerrada", sub: "Activar Plan B multicanal", next: "plan_b" }
+      ]
+    },
+
+    ya_tienen: {
+      badge: "Paso 2 • Manejo de 'Ya Tenemos / No Buscamos'",
+      badgeClass: "",
+      heardWho: "Asistente",
+      heard: "“Ah, pues ahorita no me han comentado nada, creo que ya manejan un sistema.”",
+      say: "“Ah, excelente, puede que lo estén platicando apenas a nivel socios o evaluando mejorar algún módulo específico. Mira, para no quitarte más tiempo, ¿me podrías pasar el correo de administración para dejarles mi contacto de <span class='hl'>WebSmart</span> y un par de ejemplos de lo que hacemos, por si en algún momento requieren algo a la medida?”",
+      tip: "<strong>No discutas con la asistente:</strong> Muchas veces ella no está enterada de proyectos que apenas están evaluando los socios. Valida con elegancia y consigue el canal.",
+      options: [
+        { label: "Me pasó el correo o WhatsApp de administración", sub: "Ir a plantilla de mensaje corto", next: "plantilla_correo", cls: "good" },
+        { label: "Dijo que definitivamente no les interesa", sub: "Activar Plan B (validar con tu conocido / IG)", next: "plan_b" }
+      ]
+    },
+
+    con_decisor: {
+      badge: "Paso 3 • ¡ESTÁS CON EL ADMINISTRADOR / SOCIO!",
+      badgeClass: "decisor",
+      heardWho: "Administrador / Socio",
+      heard: "“Bueno, sí, ¿con quién hablo?”",
+      say: "“Hola {DECISOR}, mucho gusto, habla <span class='hl'>Alan, fundador de WebSmart</span> aquí en Aguascalientes. Te marco breve porque me comentó un conocido cercano a la torre que andan evaluando meter un sistema de software, y quise hablar directo contigo en vez de mandar una propuesta a ciegas.\n\nEn WebSmart hacemos sistemas a la medida —desde control administrativo de cuotas, mantenimiento y directorio web de consultorios, hasta agendas con WhatsApp y recepción. <span class='hl'>¿Qué es específicamente lo que les urge resolver ahorita?</span>”",
+      tip: "<strong>CÁLLATE Y ESCUCHA:</strong> Esa pregunta final es oro puro. Deja que te cuente su dolor real; lo que diga será la base exacta de tu cierre.",
+      options: [
+        { label: "“Batallamos con cuotas de mantenimiento, rentas, cobranza o incidencias”", sub: "Dolor Administrativo (Frente A)", next: "dolor_admin", cls: "good" },
+        { label: "“Queremos un directorio médico, página web o agenda para los consultorios”", sub: "Dolor Comercial / Pacientes", next: "dolor_comercial", cls: "good" },
+        { label: "“Buscamos expediente clínico o algo para que usen los doctores”", sub: "Dolor Clínico (Cuidado NOM-024)", next: "dolor_clinico" },
+        { label: "“¿Y como en cuánto sale un sistema así?”", sub: "Pregunta de precio en frío", next: "objecion_precio", cls: "warn" },
+        { label: "“Ahorita ando muy ocupado, mándame información primero”", sub: "Objeción de tiempo", next: "decisor_ocupado", cls: "warn" }
+      ]
+    },
+
+    dolor_admin: {
+      badge: "Paso 3B • Respuesta a Dolor Administrativo",
+      badgeClass: "decisor",
+      heardWho: "Decisor",
+      heard: "“Sí, ahorita llevamos cuotas/rentas o mantenimiento en Excel/WhatsApp y ya se nos está complicando.”",
+      say: "“Te entiendo totalmente, cuando una torre nueva empieza a llenarse de consultorios, Excel y WhatsApp manual se vuelven un cuello de botella rapidísimo. En WebSmart podemos armarles un panel súper limpio y fácil de usar: control de cuotas por consultorio, recordatorios automáticos por WhatsApp, estados de cuenta y reporte de incidencias, arrancando con un <span class='hl'>primer módulo funcional en 4 a 6 semanas</span>.\n\n¿Te parece si nos vemos <span class='hl'>20 minutos ahí en la torre</span> para ver cómo lo llevan hoy y armarte una propuesta clara con tiempos y costos? ¿Te queda mejor el <span class='hl'>jueves a las 11:00 o el viernes a las 10:00</span>?”",
+      tip: "<strong>Doble alternativa:</strong> Dar 2 horarios concretos multiplica la probabilidad de que diga que sí en vez de 'luego nos ponemos de acuerdo'.",
+      options: [
+        { label: "¡Aceptó la reunión! (Eligió fecha y hora)", sub: "Cerrar cita y generar mensaje de confirmación", next: "cierre_exito", cls: "good" },
+        { label: "Me preguntó primero '¿como en cuánto sale?'", sub: "Manejar objeción de precio sin quemarte", next: "objecion_precio", cls: "warn" },
+        { label: "Prefiere videollamada rápida en vez de presencial", sub: "Confirmar videollamada", next: "cierre_exito", cls: "good" }
+      ]
+    },
+
+    dolor_comercial: {
+      badge: "Paso 3B • Respuesta a Dolor Comercial / Web / Citas",
+      badgeClass: "decisor",
+      heardWho: "Decisor",
+      heard: "“Queremos darles más visibilidad a los consultorios, un directorio médico o sistema de citas.”",
+      say: "“Me hace muchísimo sentido, además eso le da un valor enorme a la cuota de mantenimiento y ayuda a atraer tanto pacientes como nuevos especialistas a rentar. Podemos hacerles un <span class='hl'>portal web moderno con directorio por especialidad, perfil de cada doctor y agendamiento directo con recordatorios por WhatsApp</span>.\n\nPara cotizarte algo exacto y no de más ni de menos, ¿nos vemos <span class='hl'>20 minutos ahí en la torre</span> esta semana? ¿Te funciona mejor el <span class='hl'>jueves a las 11:00 o el viernes a las 10:00</span>?”",
+      tip: "<strong>Enfoque ROI:</strong> Conectaste el software con dinero real para ellos (retener y atraer doctores que rentan consultorios).",
+      options: [
+        { label: "¡Aceptó la reunión!", sub: "Ir al cierre y confirmación por WhatsApp", next: "cierre_exito", cls: "good" },
+        { label: "Me preguntó '¿como en cuánto sale?'", sub: "Manejar pregunta de precio", next: "objecion_precio", cls: "warn" }
+      ]
+    },
+
+    dolor_clinico: {
+      badge: "Paso 3B • Respuesta Inteligente (Expediente Clínico)",
+      badgeClass: "decisor",
+      heardWho: "Decisor",
+      heard: "“Buscamos algo con expediente clínico para los doctores de la torre.”",
+      say: "“Qué bueno que me lo dices directo. Como en México el expediente clínico electrónico tiene lineamientos estrictos de la <span class='hl'>NOM-024 y protección de datos sensibles</span>, lo más inteligente es hacerlo bien desde el inicio: podemos estructurarlo por fases, arrancando primero con lo que les da resultado inmediato (agenda, recepción y control de pacientes) y dejando el módulo clínico con cumplimiento normativo en una segunda etapa.\n\n¿Te parece si nos reunimos <span class='hl'>20 minutos ahí en la torre</span> para aterrizar qué necesitan los doctores y armarte el plan por fases? ¿Te queda el <span class='hl'>jueves a las 11:00 o viernes a las 10:00</span>?”",
+      tip: "<strong>Nivel experto:</strong> Mencionar la NOM-024 te posiciona instantáneamente como un profesional serio y te protege de meterte en problemas legales.",
+      options: [
+        { label: "¡Le gustó el enfoque y aceptó la reunión!", sub: "Cerrar cita", next: "cierre_exito", cls: "good" },
+        { label: "Me preguntó '¿como en cuánto sale?'", sub: "Manejar pregunta de precio", next: "objecion_precio", cls: "warn" }
+      ]
+    },
+
+    objecion_precio: {
+      badge: "Paso 3C • Manejo de Pregunta de Precio",
+      badgeClass: "decisor",
+      heardWho: "Decisor",
+      heard: "“¿Y como en cuánto sale más o menos?”",
+      say: "“Depende mucho de si arrancamos con un módulo puntual —como cobranza o directorio— o si lleva integraciones como WhatsApp automático y facturación. Justo para no darte un número al aire que sea ni muy alto ni irreal, en <span class='hl'>WebSmart</span> hacemos una sesión de diagnóstico de 20 minutos sin costo, vemos su operación real y en 48 horas te entrego 2 opciones (una versión inicial rápida y una completa) con precio cerrado.\n\n¿Te queda mejor vernos el <span class='hl'>jueves a las 11:00 o el viernes a las 10:00</span>?”",
+      tip: "<strong>Regla de oro:</strong> Nunca des un precio antes de que el cliente vea el valor. Ofrecer '2 opciones con precio cerrado' quita el miedo a que sea carísimo.",
+      options: [
+        { label: "“Está bien, nos vemos ese día”", sub: "¡Cita cerrada!", next: "cierre_exito", cls: "good" },
+        { label: "“Ahorita no tengo tiempo de reunión, mándame info primero”", sub: "Cierre suave con seguimiento", next: "decisor_ocupado" }
+      ]
+    },
+
+    decisor_ocupado: {
+      badge: "Paso 3C • Decisor sin Tiempo Ahorita",
+      badgeClass: "decisor",
+      heardWho: "Decisor",
+      heard: "“Ahorita ando corriendo, mándame información por WhatsApp / correo.”",
+      say: "“Totalmente comprensible, no te quito un minuto más. ¿Cuál es tu WhatsApp o correo directo para mandarte hoy mismo un resumen de 1 página de <span class='hl'>WebSmart</span>? [Anota].\n\nPerfecto, te lo envío ahorita y si te parece te mando un mensajito el <span class='hl'>[día]</span> para ver si agendamos 15 minutos la próxima semana. ¡Excelente tarde, {DECISOR}!”",
+      tip: "<strong>Respetar su tiempo vende más que insistir:</strong> Ya tienes su contacto directo. Eso ya es una gran victoria.",
+      options: [
+        { label: "Ver plantilla de WhatsApp/Correo para enviarle hoy", sub: "Lista para copiar y pegar", next: "plantilla_correo", cls: "good" }
+      ]
+    },
+
+    cierre_exito: {
+      badge: "🎉 Paso 4 • ¡CITA CERRADA!",
+      badgeClass: "cierre",
+      heardWho: "Decisor",
+      heard: "“Perfecto, nos vemos ese día.”",
+      say: "“Excelente, {DECISOR}, entonces queda confirmado el <span class='hl'>{HORARIO}</span>. ¿Me regalas tu WhatsApp o correo para mandarte la confirmación ahorita mismo y que tengas mi contacto de <span class='hl'>WebSmart</span> guardado? [Anota].\n\nMuchísimas gracias por tu tiempo, nos vemos el {HORARIO}. ¡Que tengas excelente tarde!”",
+      tip: "<strong>Acción inmediata al colgar:</strong> Manda el mensaje de confirmación de abajo en los siguientes 5 minutos para asegurar que no se le olvide la cita.",
+      templateTitle: "📲 Plantilla de WhatsApp de Confirmación (copia y pega):",
+      template: "Hola {DECISOR}, mucho gusto, soy Alan de WebSmart. Qué gusto saludarte por teléfono hace un momento.\n\nTe dejo mi contacto y confirmo nuestra reunión breve de diagnóstico para el {HORARIO} en Torre Médica Universidad Ags.\n\nLa idea es escuchar cómo llevan actualmente su operación y prepararte una propuesta a la medida (con opción de arranque rápido por fases).\n\n¡Nos vemos pronto! Saludos.",
+      options: [
+        { label: "🔄 Reiniciar simulación para practicar otro escenario", sub: "Volver al Paso 1", next: "start" }
+      ]
+    },
+
+    plantilla_correo: {
+      badge: "📩 Seguimiento por Correo / WhatsApp",
+      badgeClass: "cierre",
+      heardWho: "Siguiente paso después de colgar",
+      heard: "Envía esto en los siguientes 10 minutos mientras todavía se acuerdan de tu llamada.",
+      say: "Usa la plantilla de abajo y pon un recordatorio en tu calendario para llamar o escribir en 48 horas.",
+      tip: "<strong>Regla de oro de seguimiento:</strong> El 80% de los tratos B2B se cierran entre el 2.º y el 4.º contacto. No lo mandes y te olvides.",
+      templateTitle: "✉️ Plantilla lista para Correo / WhatsApp:",
+      template: "Asunto: Propuesta de diagnóstico sin costo — Software a la medida para Torre Médica Universidad Ags | WebSmart\n\nHola {DECISOR}, gusto en saludarte.\n\nSoy Alan, de WebSmart (desarrollo de software a la medida aquí en Aguascalientes). Hace un momento me comuniqué a la torre porque nos comentaron que están evaluando herramientas digitales para su operación.\n\nPara no enviar una cotización genérica, me gustaría ofrecerte una reunión de diagnóstico de 15–20 minutos (presencial en la torre o por videollamada) y ver si podemos ayudarles con:\n• Control de cuotas de mantenimiento, rentas y cobranza automática por WhatsApp.\n• Directorio médico web + agendamiento para dar mayor visibilidad a los consultorios.\n• Gestión de incidencias de mantenimiento y control de accesos/estacionamiento.\n\n¿Te funcionaría vernos 20 minutos el {HORARIO}?\n\nQuedo atento,\nAlan — WebSmart",
+      options: [
+        { label: "Ver guion de llamada de seguimiento (48h después)", sub: "Qué decir cuando vuelvas a marcar", next: "seguimiento_manana" },
+        { label: "🔄 Practicar otro escenario desde el inicio", sub: "Volver al Paso 1", next: "start" }
+      ]
+    },
+
+    seguimiento_manana: {
+      badge: "📞 Llamada de Seguimiento (Día Siguiente / 48h)",
+      badgeClass: "decisor",
+      heardWho: "Asistente (Contesta)",
+      heard: "“Torre Médica Universidad, buenos días.”",
+      say: "“Hola {ASISTENTE}, buenos días, habla <span class='hl'>Alan de WebSmart</span>, platiqué ayer contigo. Me comentaste que {DECISOR} suele estar disponible a esta hora y también le envié la información que acordamos. ¿Me podrías comunicar un minutito con él/ella?”",
+      tip: "<strong>Por qué funciona:</strong> Al saludar a la asistente por su nombre y recordar lo que ella misma te indicó, rompes la barrera fría por completo.",
+      options: [
+        { label: "¡Sí! Te comunican con el Administrador / Socio", sub: "Ir al guion con el Decisor", next: "con_decisor", cls: "good" },
+        { label: "Sigue sin estar / no se pudo", sub: "Activar Plan B", next: "plan_b" }
+      ]
+    },
+
+    plan_b: {
+      badge: "🧭 Plan B — Estrategia Multicanal",
+      badgeClass: "cierre",
+      heardWho: "Si el teléfono se cerró por completo",
+      heard: "No te rindas al primer 'no' de recepción. Tienes 3 rutas muy efectivas en Aguascalientes:",
+      say: "1) Pregúntale a tu conocido quién exactamente mencionó la necesidad (nombre o piso) para pedir una presentación directa por WhatsApp.\n2) Manda un DM profesional desde la cuenta de WebSmart a su Instagram (@tmu.ags) dirigido a Administración.\n3) Visita presencial de 5 minutos en María del Carmen Martín del Campo 33A: pide dejar una propuesta ejecutiva impresa de 1 hoja para Administración (y pregunta a qué hora suele estar el administrador).",
+      tip: "<strong>Dato clave:</strong> En negocios locales de Aguascalientes, una presentación cálida por WhatsApp o una visita presencial de 5 minutos tiene hasta 5x más tasa de respuesta que una llamada en frío.",
+      options: [
+        { label: "🔄 Volver a empezar la simulación", sub: "Practicar de nuevo", next: "start" }
+      ]
+    }
+  };
+
+  let currentNodeId = null;
+  let historyStack = [];
+
+  function fillPlaceholders(text) {
+    const asistente = document.getElementById("noteAsistente").value.trim() || "[Nombre de la asistente]";
+    const decisor = document.getElementById("noteDecisor").value.trim() || "[Nombre del administrador/socio]";
+    const horario = document.getElementById("noteHorario").value.trim() || "jueves a las 11:00 AM";
+    return text
+      .replaceAll("{ASISTENTE}", asistente)
+      .replaceAll("{DECISOR}", decisor)
+      .replaceAll("{HORARIO}", horario);
+  }
+
+  function startSimulation() {
+    historyStack = [];
+    renderNode("start", false);
+  }
+
+  function resetSimulation() {
+    historyStack = [];
+    renderNode("start", false);
+  }
+
+  function goBack() {
+    if (historyStack.length > 0) {
+      const prev = historyStack.pop();
+      renderNode(prev, false);
+    }
+  }
+
+  function renderNode(nodeId, pushHistory = true) {
+    if (pushHistory && currentNodeId) {
+      historyStack.push(currentNodeId);
+    }
+    currentNodeId = nodeId;
+    const node = nodes[nodeId];
+    const stage = document.getElementById("simStage");
+    document.getElementById("btnBack").style.display = historyStack.length > 0 ? "inline-flex" : "none";
+
+    const sayHtml = fillPlaceholders(node.say);
+    const plainSay = sayHtml.replace(/<[^>]+>/g, "");
+
+    let templateHtml = "";
+    if (node.template) {
+      const tplFilled = fillPlaceholders(node.template);
+      templateHtml = `
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <strong style="font-size:0.9rem;color:#34d399;">${node.templateTitle}</strong>
+            <button class="btn btn-secondary btn-sm" onclick="copyText(\`${tplFilled.replace(/`/g, "\\`")}\`)">📋 Copiar plantilla</button>
+          </div>
+          <div class="template-box">${tplFilled}</div>
+        </div>
+      `;
+    }
+
+    const optionsHtml = node.options.map(opt => `
+      <button class="opt-btn ${opt.cls || ""}" onclick="renderNode('${opt.next}', true)">
+        <div>
+          <strong>${opt.label}</strong>
+          <span class="opt-sub">${opt.sub}</span>
+        </div>
+        <span class="opt-arrow">→</span>
+      </button>
+    `).join("");
+
+    stage.innerHTML = `
+      <div class="sim-topbar">
+        <span class="step-badge ${node.badgeClass}">${node.badge}</span>
+        <span style="font-size:0.8rem;color:var(--muted);">Paso ${historyStack.length + 1}</span>
+      </div>
+
+      <div class="heard-box">
+        <div class="who">${node.heardWho}</div>
+        <div>${node.heard}</div>
+      </div>
+
+      <div class="say-box">
+        <div class="say-label">
+          <span>🎙️ Lo que dices tú (Alan — WebSmart)</span>
+          <button class="btn btn-secondary btn-sm" onclick="copyText(\`${plainSay.replace(/`/g, "\\`")}\`)">📋 Copiar</button>
+        </div>
+        <div class="say-text">${sayHtml}</div>
+      </div>
+
+      <div class="coach-tip">${node.tip}</div>
+
+      ${templateHtml}
+
+      <div class="options-title">👇 ¿Qué te contestó? Elige una opción para ver tu siguiente línea:</div>
+      <div class="options-grid">${optionsHtml}</div>
+    `;
+  }
+
+  function updateLivePlaceholders() {
+    if (currentNodeId) {
+      renderNode(currentNodeId, false);
+    }
+  }
+
+  function toggleCheck(cb) {
+    cb.parentElement.classList.toggle("done", cb.checked);
+  }
+
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => showToast("¡Copiado al portapapeles!"));
+  }
+
+  function copyNotesSummary() {
+    const a = document.getElementById("noteAsistente").value.trim() || "No registrado";
+    const d = document.getElementById("noteDecisor").value.trim() || "No registrado";
+    const c = document.getElementById("noteContacto").value.trim() || "No registrado";
+    const h = document.getElementById("noteHorario").value.trim() || "No registrado";
+    const dolor = document.getElementById("noteDolor").value.trim() || "No registrado";
+    const summary = `📞 Resumen Llamada — Torre Médica Universidad Ags (WebSmart)\n• Asistente: ${a}\n• Decisor: ${d}\n• Contacto: ${c}\n• Horario/Cita: ${h}\n• Necesidad: ${dolor}`;
+    copyText(summary);
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(() => t.classList.remove("show"), 2000);
+  }
+</script>
+</body>
+</html>
